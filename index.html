@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Καλά Χριστούγεννα</title>
+<meta name="description" content="Χριστουγεννιάτικες ευχές από τη Σταυρούλα Βαχαβιώλου">
+<meta name="theme-color" content="#4a0f1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400&family=Mynerve&family=Noto+Serif+Display:ital,wght@0,400;1,300;1,400&display=swap&subset=greek" rel="stylesheet">
+<link rel="preload" as="image" href="img/paper-burgundy.webp">
+<style>
+  :root { --burgundy:#4a0f1a; --wine:#6a1222; --ivory:#f6ead2; --gold:#cfae72; --goldsoft:#e2c891; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; background:#1c0509; overflow:hidden; }
+  body { font-family:"Commissioner", system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+
+  /* 9:16 frame on desktop, full screen on phones */
+  .frame { position:fixed; inset:0; margin:auto; height:100vh; height:100dvh; width:min(100vw, calc(100dvh * 9 / 16));
+    overflow:hidden; container-type:inline-size; background:radial-gradient(ellipse at 50% 30%, #6b1626 0%, #3a0a13 75%); }
+  #stage { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+
+  /* ---------- start screen ---------- */
+  #open { position:absolute; left:50%; top:60%; transform:translate(-50%,-50%); z-index:3;
+    display:flex; flex-direction:column; align-items:center; gap:4.5cqw;
+    background:none; border:0; cursor:pointer; color:var(--ivory); font:inherit; transition:opacity .7s ease, transform .7s ease; }
+  #open .pill { padding:3.6cqw 8.5cqw; border:1px solid rgba(207,174,114,.8); border-radius:999px;
+    font-family:"Noto Serif Display", Georgia, serif; font-style:italic; font-size:max(17px, 6.4cqw); letter-spacing:.02em; white-space:nowrap;
+    background:rgba(60,8,18,.35); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
+    box-shadow:0 0 0 .9cqw rgba(207,174,114,.12), 0 0 6cqw rgba(207,174,114,.18); animation:glow 2.6s ease-in-out infinite; }
+  #open .hint { font-size:max(10px, 2.6cqw); letter-spacing:.34em; text-transform:uppercase; color:var(--gold); opacity:.85; }
+  @keyframes glow { 50% { box-shadow:0 0 0 1.4cqw rgba(207,174,114,.08), 0 0 9cqw rgba(207,174,114,.34); } }
+  #open:hover .pill { background:rgba(80,12,24,.5); }
+  #open:focus-visible .pill { outline:2px solid var(--gold); outline-offset:4px; }
+  .frame:not(.ready) #open { opacity:0; pointer-events:none; }
+  #open.gone { opacity:0; transform:translate(-50%,-40%) scale(.96); pointer-events:none; }
+
+  /* ---------- the card ---------- */
+  #scroller { position:absolute; inset:0; z-index:2; overflow-y:auto; overflow-x:hidden; scrollbar-width:none;
+    -webkit-overflow-scrolling:touch; pointer-events:none; }
+  #scroller { visibility:hidden; }
+  .frame.opened #scroller { visibility:visible; }
+  #scroller.live { pointer-events:auto; }
+  #scroller .doura-sign { opacity:0; transition:opacity 1.2s ease; }
+  #scroller.live .doura-sign { opacity:1; }
+  #scroller::-webkit-scrollbar { display:none; }
+  #card { position:relative; width:86cqw; margin:9cqw auto 30cqw; padding:19cqw 9cqw 10cqw; overflow:hidden;
+    background:#5a1220 url(img/paper-burgundy.webp) center/cover; border-radius:1.4cqw; color:var(--ivory); text-align:center;
+    box-shadow:0 3cqw 8cqw rgba(60,20,10,.35), 0 .6cqw 1.6cqw rgba(60,20,10,.25);
+    transform:translateY(120%); will-change:transform; }
+  #card::before { content:""; position:absolute; inset:2.4cqw; border:1px solid rgba(207,174,114,.55); border-radius:.8cqw; pointer-events:none; }
+  #card::after { content:""; position:absolute; inset:3.3cqw; border:1px solid rgba(207,174,114,.22); border-radius:.5cqw; pointer-events:none; }
+  .greet { font-family:"Noto Serif Display", Georgia, serif; font-style:italic; font-weight:300; font-size:8.6cqw; line-height:1.12;
+    color:var(--ivory); text-shadow:0 0 3cqw rgba(236,196,120,.45); }
+  .divider { display:flex; align-items:center; justify-content:center; gap:2cqw; margin:4.5cqw auto 5cqw; width:44cqw; opacity:0; transition:opacity 1s; }
+  .divider.on { opacity:.9; }
+  .divider i { flex:1; height:1px; background:linear-gradient(90deg, transparent, var(--gold)); }
+  .divider i:last-child { background:linear-gradient(90deg, var(--gold), transparent); }
+  .divider b { width:1.6cqw; height:1.6cqw; background:var(--gold); transform:rotate(45deg); }
+  .sal { font-family:"Noto Serif Display", Georgia, serif; font-style:italic; font-size:max(13px, 4.1cqw); line-height:1.45; color:var(--goldsoft); margin-bottom:5cqw; text-wrap:balance; }
+  .p { font-weight:300; font-size:max(12.5px, 3.55cqw); line-height:1.7; margin-bottom:4.6cqw; text-wrap:pretty; }
+  .close { font-weight:400; font-size:max(12.5px, 3.65cqw); line-height:1.6; margin:6cqw 0 5cqw; text-wrap:balance; }
+  /* signature: handwritten, revealed as if being written, with a drawn gold flourish */
+  .sigwrap { position:relative; display:inline-block; margin-top:2cqw; padding:0 3cqw 6cqw; }
+  .sig { font-family:"Mynerve", "Noto Serif Display", cursive; font-size:9.6cqw; line-height:1.25; white-space:nowrap;
+    background:linear-gradient(100deg, #b8924f 0%, #f3dca6 35%, #cfae72 55%, #f6e7c2 75%, #b8924f 100%); background-size:220% 100%;
+    -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 0 1.4cqw rgba(236,196,120,.35));
+    clip-path:inset(-20% 100% -20% 0); transition:clip-path 2.4s cubic-bezier(.45,.05,.4,1); }
+  .sigwrap.on .sig { clip-path:inset(-20% -5% -20% 0); animation:sheen 4.5s 2.6s ease-in-out infinite; }
+  @keyframes sheen { 0%,100% { background-position:100% 0; } 50% { background-position:0 0; } }
+  .sigwrap svg { position:absolute; left:0; right:0; bottom:0; width:100%; height:7cqw; overflow:visible; }
+  .sigwrap path { fill:none; stroke:var(--gold); stroke-width:1.6; stroke-linecap:round; stroke-dasharray:420; stroke-dashoffset:420; transition:stroke-dashoffset 1.6s 2.1s ease-out; }
+  .sigwrap.on path { stroke-dashoffset:0; }
+  .sigwrap .heart { position:absolute; left:auto; bottom:auto; right:-1cqw; top:-1cqw; width:4.2cqw; height:4.2cqw; opacity:0; transform:scale(.3);
+    transition:opacity .6s 3.4s, transform .8s 3.4s cubic-bezier(.3,1.8,.5,1); }
+  .sigwrap.on .heart { opacity:1; transform:scale(1); animation:beat 1.8s 4.4s ease-in-out infinite; }
+  @keyframes beat { 0%,100% { transform:scale(1); } 15% { transform:scale(1.18); } 30% { transform:scale(1); } 45% { transform:scale(1.12); } }
+
+  /* card decorations */
+  .hang { position:absolute; top:3.2cqw; width:10.5cqw; transform-origin:50% 0; pointer-events:none; animation:swing 3.4s ease-in-out infinite alternate; }
+  .hang i { display:block; width:1px; height:5.5cqw; margin:0 auto; background:linear-gradient(#e7cf96, #b8924f); }
+  .hang img { display:block; width:100%; }
+  .hang.l { left:9cqw; } .hang.r { right:9cqw; width:9.5cqw; animation-duration:2.9s; animation-delay:-1.2s; }
+  .hang.r i { height:3.6cqw; }
+  @keyframes swing { from { transform:rotate(-6deg); } to { transform:rotate(6deg); } }
+  .bells { display:block; width:15cqw; margin:4cqw auto 0; transform-origin:50% 10%; animation:ring 5s ease-in-out infinite; }
+  @keyframes ring { 0%,62%,100% { transform:rotate(0); } 66% { transform:rotate(9deg); } 70% { transform:rotate(-8deg); } 74% { transform:rotate(6deg); } 78% { transform:rotate(-4deg); } 82% { transform:rotate(2deg); } }
+  .tw { position:absolute; width:3.2cqw; height:3.2cqw; background:#f3dca6; pointer-events:none; opacity:0;
+    clip-path:polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+    filter:drop-shadow(0 0 1cqw rgba(243,220,166,.9)); animation:twinkle 3.2s ease-in-out infinite; }
+  @keyframes twinkle { 0%,100% { opacity:0; transform:scale(.2) rotate(0); } 45% { opacity:1; transform:scale(1) rotate(45deg); } 70% { opacity:.2; transform:scale(.5) rotate(70deg); } }
+
+  /* gentle snowfall over everything once the card is open */
+  #snow { position:absolute; inset:0; z-index:3; pointer-events:none; overflow:hidden; opacity:0; transition:opacity 2s; }
+  #snow.on { opacity:1; }
+  #snow span { position:absolute; top:-8%; animation:fall linear infinite; }
+  #snow img { display:block; width:100%; animation:sway ease-in-out infinite alternate; opacity:.5; }
+  @keyframes fall { to { transform:translateY(120vh) rotate(200deg); } }
+  @keyframes sway { from { transform:translateX(-14px); } to { transform:translateX(14px); } }
+
+  /* each word appears on its own */
+  .w { display:inline-block; opacity:0; transform:translateY(.35em); filter:blur(3px);
+    transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1), filter .7s ease; }
+  .w.on { opacity:1; transform:none; filter:none; }
+
+  .ctl { position:absolute; bottom:max(12px, env(safe-area-inset-bottom)); z-index:4; width:40px; height:40px; border-radius:50%;
+    border:1px solid rgba(207,174,114,.55); background:rgba(40,8,14,.45); color:var(--gold); font-size:16px; cursor:pointer;
+    opacity:0; pointer-events:none; transition:opacity .6s; backdrop-filter:blur(4px); }
+  .ctl.on { opacity:.85; pointer-events:auto; }
+  #replay { right:12px; } #mute { right:60px; }
+  .ctl:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+  @media (prefers-reduced-motion: reduce) { .w { transition:opacity .4s; transform:none; filter:none; } #snow, .tw { display:none; } .hang, .bells { animation:none; } }
+</style>
+<style id="doura-sign-css">.doura-sign{display:block;text-align:center;padding:18px 12px 22px;clear:both;position:relative;z-index:2;pointer-events:auto}.doura-sign img{display:block;margin:0 auto;width:76px;max-width:26vw;height:auto}.doura-sign a{display:inline-block;margin-top:5px;font:400 11px/1.4 Georgia,"Times New Roman",serif;letter-spacing:.16em;color:#A88452;text-decoration:none}</style>
+</head>
+<body>
+<div class="frame">
+  <canvas id="stage" width="1080" height="1920" aria-hidden="true"></canvas>
+  <button id="open" aria-label="Ανοίξτε την κάρτα">
+    <span class="pill">Ανοίξτε την κάρτα</span>
+  </button>
+  <div id="scroller"><article id="card" aria-live="polite"></article><div class="doura-sign"><img src="doura-sign.webp" alt="DOURA Invitations Atelier" width="76" height="86" loading="lazy" decoding="async"><a href="tel:+35796364460">+357 96364460</a></div></div>
+  <div id="snow" aria-hidden="true"></div>
+  <button id="mute" class="ctl" aria-label="Ήχος">♪</button>
+  <button id="replay" class="ctl" aria-label="Από την αρχή">↺</button>
+</div>
+<audio id="music" src="audio/music.m4a" preload="auto"></audio>
+<script src="app.js"></script>
+</body>
+</html>

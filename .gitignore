@@ -1,0 +1,9 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+# large local-only files (the site uses audio/music.m4a)
+audio/music.wav
+*.mp4
+tools/stills/
+__pycache__/

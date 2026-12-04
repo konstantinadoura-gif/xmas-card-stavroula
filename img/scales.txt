@@ -1,0 +1,16 @@
+paper-burgundy 1280x1920 scale=1.2500
+paper-ivory 1280x1920 scale=1.2500
+paper-champagne 1280x1920 scale=1.2500
+bauble-burgundy 600x810 scale=0.7059
+bauble-gold 600x812 scale=0.7177
+bauble-ivory 600x801 scale=0.6977
+star 700x714 scale=0.6604
+snowflake 300x332 scale=0.3006
+bells 600x460 scale=0.5231
+gift 800x881 scale=1.0499
+mistletoe 900x970 scale=0.8357
+leaf 400x293 scale=0.3236
+coupe 900x822 scale=0.6860
+santa-recline 1200x600 scale=0.6764
+goblet 822x899 scale=0.6856
+santa-peek 1053x702 scale=0.6855
